@@ -150,7 +150,7 @@ app.delete("/books/:id", async (req, res) => {
   }
 });
 
-// (404)
+// Ошибка 404
 app.use((req, res) => {
   res.status(404).json({ error: "Запрошенный роут не существует." });
 });
