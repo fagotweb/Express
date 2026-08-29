@@ -42,11 +42,9 @@ app.get("/users", async (req, res) => {
     const users = await User.find();
     res.status(200).json(users);
   } catch (err) {
-    res
-      .status(500)
-      .json({
-        error: err.message || "Что-то пошло не так при обработке запроса.",
-      });
+    res.status(500).json({
+      error: err.message || "Что-то пошло не так при обработке запроса.",
+    });
   }
 });
 
@@ -159,11 +157,17 @@ app.use((req, res) => {
 
 // Подключение к MongoDB из .env и запуск
 mongoose
-  .connect(MONGODB_URI)
+  .connect(process.env.MONGODB_URI)
   .then(() => {
     console.log("Успешное подключение к MongoDB");
+
+    // Читаем ПОРТ из .env (или ставим 3005 по умолчанию, если в .env пусто)
+    const PORT = process.env.PORT || 3005;
+
     app.listen(PORT, "127.0.0.1", () => {
-      console.log(`Сервер библиотеки запущен по адресу ${API_URL}:${PORT}`);
+      console.log(
+        `Сервер библиотеки запущен по адресу http://127.0.0.1:${PORT}`,
+      );
     });
   })
   .catch((err) => console.error("Ошибка подключения к базе данных:", err));
